@@ -76,6 +76,7 @@ const KNOWN_ASSETS: Record<string, { symbol: string; decimals: number }> = {
   // never be mistaken for a different chain's asset.
   "base:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": { symbol: "USDC", decimals: 6 },
   "base-sepolia:0x036cbd53842c5426634e7929541ec2318f3dcf7e": { symbol: "USDC", decimals: 6 },
+  "solana:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": { symbol: "USDC", decimals: 6 },
   "algorand:31566704": { symbol: "USDC", decimals: 6 },
 };
 
@@ -146,7 +147,8 @@ function toUsd(
   if (!network) {
     return { priceUsd: null, basis: "network unrecognised, cannot identify the asset safely" };
   }
-  const known = KNOWN_ASSETS[`${network}:${asset.toLowerCase()}`];
+  const assetKey = network === "solana" ? asset : asset.toLowerCase();
+  const known = KNOWN_ASSETS[`${network}:${assetKey}`];
   if (!known) {
     return { priceUsd: null, basis: `decimals unknown for asset ${asset} on ${network}, amount left in atomic units` };
   }
